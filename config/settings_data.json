@@ -1,0 +1,24 @@
+{
+  "current": {
+    "store_logo": null,
+    "favicon": null,
+    "color_primary": "#2563eb",
+    "color_secondary": "#111827",
+    "color_background": "#f8fafc",
+    "color_text": "#0f172a",
+    "color_border": "#e5e7eb",
+    "heading_font": "Inter",
+    "body_font": "Inter",
+    "button_label": "Shop now",
+    "announcement_text": "Free shipping on orders over $75",
+    "header_message": "Premium essentials for everyday life",
+    "show_announcement_bar": true,
+    "hero_heading": "Upgrade your everyday carry",
+    "hero_text": "Premium essentials for modern living.",
+    "featured_collection_heading": "Featured collection",
+    "newsletter_heading": "Stay in the loop",
+    "footer_text": "© 2026 Pulse Commerce. All rights reserved.",
+    "social_instagram": "https://instagram.com",
+    "social_tiktok": "https://tiktok.com"
+  }
+}

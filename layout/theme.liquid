@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="{{ settings.color_primary }}">
+    <title>{{ page_title }}</title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="icon" href="{{ 'favicon.png' | asset_url }}" type="image/png">
+    <link rel="apple-touch-icon" href="{{ 'logo.png' | asset_url }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ shop.name }}">
+    <meta property="og:title" content="{{ page_title }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    {% if page_description %}
+      <meta property="og:description" content="{{ page_description | escape }}">
+    {% endif %}
+    {% if settings.store_logo %}
+      <meta property="og:image" content="{{ settings.store_logo | image_url: width: 1200 }}">
+    {% endif %}
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page_title }}">
+    <meta name="twitter:description" content="{{ page_description | escape }}">
+    {% if settings.store_logo %}
+      <meta name="twitter:image" content="{{ settings.store_logo | image_url: width: 1200 }}">
+    {% endif %}
+
+    {{ content_for_header }}
+
+    {% style %}
+      :root {
+        --color-primary: {{ settings.color_primary }};
+        --color-secondary: {{ settings.color_secondary }};
+        --color-background: {{ settings.color_background }};
+        --color-text: {{ settings.color_text }};
+        --color-border: {{ settings.color_border }};
+      }
+    {% endstyle %}
+
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ 'product.css' | asset_url | stylesheet_tag }}
+    {{ 'collection.css' | asset_url | stylesheet_tag }}
+    {{ 'cart.css' | asset_url | stylesheet_tag }}
+    {{ 'forms.css' | asset_url | stylesheet_tag }}
+    {{ 'utilities.css' | asset_url | stylesheet_tag }}
+  </head>
+
+  <body>
+    <a class="skip-link" href="#MainContent">Skip to content</a>
+
+    {% section 'announcement-bar' %}
+    {% section 'header' %}
+
+    <main id="MainContent" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+
+    <script defer src="{{ 'theme.js' | asset_url }}"></script>
+    <script defer src="{{ 'accordion-custom.js' | asset_url }}"></script>
+    <script defer src="{{ 'anchored-popover.js' | asset_url }}"></script>
+    <script defer src="{{ 'cart.js' | asset_url }}"></script>
+    <script defer src="{{ 'cart-drawer.js' | asset_url }}"></script>
+    <script defer src="{{ 'predictive-search.js' | asset_url }}"></script>
+    <script defer src="{{ 'product-form.js' | asset_url }}"></script>
+    <script defer src="{{ 'quick-add.js' | asset_url }}"></script>
+    <script defer src="{{ 'slideshow.js' | asset_url }}"></script>
+  </body>
+</html>

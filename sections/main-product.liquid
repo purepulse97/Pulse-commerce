@@ -1,0 +1,104 @@
+<section class="section main-product" aria-labelledby="product-title">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": {{ product.title | json }},
+      "description": {{ product.description | strip_html | json }},
+      "image": [
+        {% if product.featured_image %}
+          {{ product.featured_image | image_url: width: 1400 | json }}
+        {% else %}
+          {{ 'placeholder.jpg' | asset_url | json }}
+        {% endif %}
+      ],
+      "brand": {
+        "@type": "Brand",
+        "name": {{ shop.name | json }}
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": {{ cart.currency.iso_code | default: shop.currency | json }},
+        "price": {{ product.price | divided_by: 100.0 | json }},
+        "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}"
+      }
+    }
+  </script>
+
+  <div class="container">
+    <div class="product-layout">
+      <div class="product-media" aria-label="Product gallery">
+        <div class="product-media-main">
+          {% if product.featured_image %}
+            <img
+              src="{{ product.featured_image | image_url: width: 1400 }}"
+              alt="{{ product.featured_image.alt | escape | default: product.title }}"
+              loading="eager"
+              width="1400"
+              height="1400"
+            >
+          {% else %}
+            <img src="{{ 'placeholder.jpg' | asset_url }}" alt="{{ product.title | escape }}" loading="eager">
+          {% endif %}
+        </div>
+
+        <div class="product-media-thumbs" aria-label="Product image previews">
+          {% if product.images.size > 1 %}
+            {% for image in product.images limit: 4 %}
+              <img src="{{ image | image_url: width: 400 }}" alt="{{ image.alt | escape | default: product.title }}" loading="lazy">
+            {% endfor %}
+          {% else %}
+            <img src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.title | escape }}" loading="lazy">
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="product-summary">
+        <p class="eyebrow">Featured product</p>
+        <h1 id="product-title">{{ product.title }}</h1>
+        <p class="product-description">{{ product.description | strip_html }}</p>
+
+        <div class="price-row" aria-label="Product price">
+          {% render 'price', price: product.price, compare_at_price: product.compare_at_price %}
+        </div>
+
+        <form class="product-form" action="/cart/add" method="post">
+          {% if product.variants.size > 1 %}
+            <label for="variant-selector">Select option</label>
+            <select id="variant-selector" name="id" class="variant-selector">
+              {% for variant in product.variants %}
+                {% if variant.available %}
+                  <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>
+                    {{ variant.title }} — {{ variant.price | money }}
+                  </option>
+                {% endif %}
+              {% endfor %}
+            </select>
+          {% else %}
+            <input type="hidden" name="id" value="{{ product.first_available_variant.id }}">
+          {% endif %}
+
+          <label for="quantity">Quantity</label>
+          <input id="quantity" type="number" name="quantity" min="1" value="1" inputmode="numeric">
+
+          <button type="submit" class="button button-primary">Add to cart</button>
+        </form>
+
+        <div class="product-meta">
+          {% if product.available %}
+            <p><strong>Availability:</strong> In stock</p>
+          {% else %}
+            <p><strong>Availability:</strong> Sold out</p>
+          {% endif %}
+          <p><strong>Type:</strong> {{ product.type }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main product"
+}
+{% endschema %}

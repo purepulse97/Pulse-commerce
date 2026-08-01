@@ -1,0 +1,36 @@
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.price-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.price--compare {
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+
+.price--sale {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.testimonial-card p {
+  font-style: italic;
+}
+
+.social-icons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}

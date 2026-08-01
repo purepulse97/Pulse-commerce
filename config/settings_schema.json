@@ -1,0 +1,150 @@
+[
+  {
+    "name": "Store identity",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "store_logo",
+        "label": "Store logo"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Theme colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary accent",
+        "default": "#2563eb"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary",
+        "label": "Secondary color",
+        "default": "#111827"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Page background",
+        "default": "#f8fafc"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text color",
+        "default": "#0f172a"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Border color",
+        "default": "#e5e7eb"
+      }
+    ]
+  },
+  {
+    "name": "Typography and buttons",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading_font",
+        "label": "Heading font",
+        "default": "Inter"
+      },
+      {
+        "type": "text",
+        "id": "body_font",
+        "label": "Body font",
+        "default": "Inter"
+      },
+      {
+        "type": "text",
+        "id": "button_label",
+        "label": "Primary button label",
+        "default": "Shop now"
+      }
+    ]
+  },
+  {
+    "name": "Header and announcement",
+    "settings": [
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Announcement text",
+        "default": "Free shipping on orders over $75"
+      },
+      {
+        "type": "text",
+        "id": "header_message",
+        "label": "Header message",
+        "default": "Premium essentials for everyday life"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_announcement_bar",
+        "label": "Show announcement bar",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Homepage sections",
+    "settings": [
+      {
+        "type": "text",
+        "id": "hero_heading",
+        "label": "Hero heading",
+        "default": "Upgrade your everyday carry"
+      },
+      {
+        "type": "textarea",
+        "id": "hero_text",
+        "label": "Hero text",
+        "default": "Premium essentials for modern living."
+      },
+      {
+        "type": "text",
+        "id": "featured_collection_heading",
+        "label": "Featured collection heading",
+        "default": "Featured collection"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_heading",
+        "label": "Newsletter heading",
+        "default": "Stay in the loop"
+      }
+    ]
+  },
+  {
+    "name": "Social and footer",
+    "settings": [
+      {
+        "type": "text",
+        "id": "footer_text",
+        "label": "Footer text",
+        "default": "© 2026 Pulse Commerce. All rights reserved."
+      },
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram URL",
+        "default": "https://instagram.com"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok URL",
+        "default": "https://tiktok.com"
+      }
+    ]
+  }
+]

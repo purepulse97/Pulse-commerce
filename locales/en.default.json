@@ -1,0 +1,11 @@
+{
+  "general": {
+    "shop_now": "Shop now",
+    "free_shipping": "Free shipping on orders over $75",
+    "welcome_message": "Premium essentials for everyday life"
+  },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out"
+  }
+}

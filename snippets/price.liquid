@@ -1,0 +1,9 @@
+{% assign current_price = price %}
+{% assign compare_price = compare_at_price %}
+
+{% if compare_price and compare_price > current_price %}
+  <span class="price price--compare">{{ compare_price | money }}</span>
+  <span class="price price--sale">{{ current_price | money }}</span>
+{% else %}
+  <span class="price">{{ current_price | money }}</span>
+{% endif %}

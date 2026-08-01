@@ -1,0 +1,43 @@
+<section class="section why-shop">
+  <div class="container">
+    <div class="section-heading">
+      <h2>{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.text }}</p>
+    </div>
+
+    <div class="card-grid">
+      <article class="card">
+        <h3>Fast shipping</h3>
+        <p>Orders are packed quickly and shipped with care.</p>
+      </article>
+      <article class="card">
+        <h3>Premium quality</h3>
+        <p>Every product is selected for durability and design.</p>
+      </article>
+      <article class="card">
+        <h3>Customer-first support</h3>
+        <p>Our team is here to help before, during, and after checkout.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why shop",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why shop with Pulse?"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description",
+      "default": "Built to make shopping feel easy, thoughtful, and reliable."
+    }
+  ]
+}
+{% endschema %}

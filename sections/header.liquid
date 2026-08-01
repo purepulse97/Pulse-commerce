@@ -1,0 +1,103 @@
+<header class="site-header{% if section.settings.sticky_header %} site-header--sticky{% endif %}" role="banner">
+  <div class="container header-inner">
+    <div class="header-left">
+      <button class="header-hamburger" type="button" aria-label="Toggle navigation menu" aria-controls="site-nav" aria-expanded="false" data-mobile-menu-toggle>
+        <span class="visually-hidden" data-mobile-menu-label>Open menu</span>
+        {% render 'icon-menu' %}
+      </button>
+
+      <a href="/" class="logo" aria-label="{{ shop.name }} home">
+        {% if section.settings.logo_image %}
+          <img src="{{ section.settings.logo_image | image_url: width: 240 }}" alt="{{ section.settings.logo_text | default: shop.name }}" loading="eager" width="160" height="48">
+        {% elsif settings.store_logo %}
+          <img src="{{ settings.store_logo | image_url: width: 240 }}" alt="{{ section.settings.logo_text | default: shop.name }}" loading="eager" width="160" height="48">
+        {% else %}
+          <span class="logo-text">{{ section.settings.logo_text | default: 'Pulse Commerce' }}</span>
+        {% endif %}
+      </a>
+    </div>
+
+    <nav id="site-nav" class="site-nav" aria-label="Primary navigation" data-header-menu>
+      {% assign menu = section.settings.menu_linklist %}
+      {% if linklists[menu].links.size > 0 %}
+        {% for link in linklists[menu].links %}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+      {% else %}
+        <a href="/collections/all">Shop</a>
+        <a href="/pages/about">About</a>
+        <a href="/collections/featured">Featured</a>
+      {% endif %}
+    </nav>
+
+    <div class="header-actions">
+      {% if section.settings.show_search %}
+        <a href="/search" class="header-icon" aria-label="Search">
+          {% render 'icon-search' %}
+        </a>
+      {% endif %}
+
+      {% if section.settings.show_account %}
+        <a href="/account" class="header-icon" aria-label="Customer account">
+          {% render 'icon-account' %}
+        </a>
+      {% endif %}
+
+      {% if section.settings.show_cart %}
+        <a href="/cart" class="header-icon header-cart" aria-label="Cart">
+          {% render 'icon-cart' %}
+          <span class="cart-count" data-cart-count>{{ cart.item_count }}</span>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "header-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logo image"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "default": "Pulse Commerce"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_linklist",
+      "label": "Navigation menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_header",
+      "label": "Enable sticky header",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Show cart",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

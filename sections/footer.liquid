@@ -1,0 +1,39 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="logo">{{ shop.name }}</a>
+      <p>{{ section.settings.footer_text }}</p>
+      {% render 'social-icons', social_instagram: section.settings.social_instagram, social_tiktok: section.settings.social_tiktok %}
+    </div>
+
+    <div class="footer-links" aria-label="Footer navigation">
+      <a href="/collections/all">Shop</a>
+      <a href="/pages/about">About</a>
+      <a href="/pages/contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "footer_text",
+      "label": "Footer text",
+      "default": "© 2026 Pulse Commerce. All rights reserved."
+    },
+    {
+      "type": "text",
+      "id": "social_instagram",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "text",
+      "id": "social_tiktok",
+      "label": "TikTok URL"
+    }
+  ]
+}
+{% endschema %}
