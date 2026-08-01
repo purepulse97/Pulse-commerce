@@ -8,11 +8,33 @@ document.addEventListener('DOMContentLoaded', function () {
     return;
   }
 
+  let lastFocusedElement = null;
+
   const setOpen = function (isOpen) {
     drawer.classList.toggle('is-open', isOpen);
     document.body.classList.toggle('drawer-open', isOpen);
+    drawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+
     if (toggle) {
       toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    if (isOpen) {
+      // save focus and move focus into drawer for accessibility
+      lastFocusedElement = document.activeElement;
+      // focus the close button if present, otherwise first focusable
+      const focusTarget = closeButton || drawer.querySelector('button, a, [tabindex]:not([tabindex="-1"])');
+      if (focusTarget) {
+        focusTarget.focus();
+      } else {
+        drawer.setAttribute('tabindex', '-1');
+        drawer.focus();
+      }
+    } else {
+      // restore focus
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
     }
   };
 
@@ -36,6 +58,22 @@ document.addEventListener('DOMContentLoaded', function () {
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape' && drawer.classList.contains('is-open')) {
       setOpen(false);
+    }
+
+    // basic focus trap: keep focus inside drawer when open
+    if (event.key === 'Tab' && drawer.classList.contains('is-open')) {
+      const focusable = drawer.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])');
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
 });
