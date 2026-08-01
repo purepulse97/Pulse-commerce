@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "banner": {
+      "type": "collection-banner"
+    },
+    "products": {
+      "type": "main-collection-product-grid"
+    },
+    "related": {
+      "type": "related-products"
+    }
+  },
+  "order": ["banner", "products", "related"]
+}

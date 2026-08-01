@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner"
+    },
+    "featured": {
+      "type": "featured-collection"
+    },
+    "categories": {
+      "type": "featured-categories"
+    },
+    "trending": {
+      "type": "trending-products"
+    },
+    "reviews": {
+      "type": "testimonials"
+    },
+    "why-shop": {
+      "type": "why-shop"
+    },
+    "newsletter": {
+      "type": "newsletter"
+    }
+  },
+  "order": ["hero", "featured", "categories", "trending", "reviews", "why-shop", "newsletter"]
+}

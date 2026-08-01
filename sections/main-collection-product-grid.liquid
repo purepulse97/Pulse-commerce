@@ -1,0 +1,49 @@
+<section class="section collection-grid" aria-labelledby="collection-title">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": {{ collection.title | json }},
+      "description": {{ collection.description | strip_html | json }}
+    }
+  </script>
+
+  <div class="container">
+    <div class="section-heading section-heading--collection">
+      <div>
+        <p class="eyebrow">Collection</p>
+        <h1 id="collection-title">{{ collection.title }}</h1>
+      </div>
+      {% if collection.description != blank %}
+        <p>{{ collection.description | strip_html }}</p>
+      {% endif %}
+    </div>
+
+    <div class="card-grid">
+      {% paginate collection.products by section.settings.limit %}
+        {% for product in collection.products %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+
+        {% render 'pagination', paginate: paginate %}
+      {% endpaginate %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection product grid",
+  "settings": [
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products per page",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 8
+    }
+  ]
+}
+{% endschema %}

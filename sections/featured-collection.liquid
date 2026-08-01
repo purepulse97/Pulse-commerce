@@ -1,0 +1,61 @@
+<section class="section featured-collection" aria-labelledby="featured-collection-heading">
+  <div class="container">
+    <div class="section-heading">
+      <h2 id="featured-collection-heading">{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.text }}</p>
+    </div>
+
+    {% assign featured_collection = collections[section.settings.collection] %}
+    {% if featured_collection and featured_collection.products.size > 0 %}
+      <div class="card-grid">
+        {% for product in featured_collection.products limit: section.settings.limit %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card-grid">
+        {% for i in (1..4) %}
+          <article class="product-card">
+            <img src="{{ 'placeholder.jpg' | asset_url }}" alt="Featured product" loading="lazy">
+            <h3>Featured product</h3>
+            <p>Curated for modern buyers and fast-moving storefronts.</p>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured collection"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description",
+      "default": "A hand-picked group of products that showcase your best work."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products to show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ]
+}
+{% endschema %}

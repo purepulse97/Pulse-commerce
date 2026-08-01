@@ -1,0 +1,17 @@
+<section class="section collection-banner">
+  <div class="container">
+    <div class="collection-banner-card">
+      <h1>{{ collection.title }}</h1>
+      {% if collection.description != blank %}
+        <p>{{ collection.description | strip_html }}</p>
+      {% endif %}
+      {% render 'breadcrumbs' %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection banner"
+}
+{% endschema %}

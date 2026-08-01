@@ -1,0 +1,27 @@
+{% if section.settings.show_announcement_bar and section.settings.announcement_text != blank %}
+  <section class="announcement-bar" role="status">
+    <div class="container">
+      <p>{{ section.settings.announcement_text }}</p>
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_announcement_bar",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement text",
+      "default": "Free shipping on orders over $75"
+    }
+  ]
+}
+{% endschema %}
