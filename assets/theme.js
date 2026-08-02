@@ -1,120 +1,64 @@
+// assets/theme.js
+// Minimal theme JS for header interactions: mobile nav, cart toggle, announcement close, predictive search hook.
 document.addEventListener('DOMContentLoaded', function () {
-  const header = document.querySelector('.site-header');
-  const yearTarget = document.querySelector('[data-year]');
-  const menuToggle = document.querySelector('[data-mobile-menu-toggle]');
-  const nav = document.querySelector('.site-nav');
-  const cartCount = document.querySelector('[data-cart-count]');
+  // Mobile nav
+  const mobileToggle = document.querySelector('[data-mobile-toggle]');
+  const mobileClose = document.querySelector('[data-mobile-close]');
+  const mobileNav = document.getElementById('MobileNav');
 
-  if (yearTarget) {
-    yearTarget.textContent = new Date().getFullYear();
+  function openMobileNav() {
+    if (!mobileNav) return;
+    mobileNav.removeAttribute('aria-hidden');
+    mobileToggle && mobileToggle.setAttribute('aria-expanded', 'true');
+    document.documentElement.style.overflow = 'hidden';
+    const closeBtn = mobileNav.querySelector('.mobile-nav__close');
+    closeBtn && closeBtn.focus();
   }
-
-  if (header) {
-    window.addEventListener('scroll', function () {
-      header.classList.toggle('is-scrolled', window.scrollY > 10);
-    });
+  function closeMobileNav() {
+    if (!mobileNav) return;
+    mobileNav.setAttribute('aria-hidden', 'true');
+    mobileToggle && mobileToggle.setAttribute('aria-expanded', 'false');
+    document.documentElement.style.overflow = '';
+    mobileToggle && mobileToggle.focus();
   }
+  if (mobileToggle) mobileToggle.addEventListener('click', function () { openMobileNav(); });
+  if (mobileClose) mobileClose.addEventListener('click', function () { closeMobileNav(); });
 
-  function closeMenu() {
-    if (!nav || !menuToggle) {
-      return;
+  // Announcement close
+  const annClose = document.querySelector('[data-announcement-close]');
+  if (annClose) annClose.addEventListener('click', function () {
+    const bar = document.getElementById('HeaderAnnouncement');
+    if (bar) bar.style.display = 'none';
+    try { localStorage.setItem('pulse_announcement_closed', '1'); } catch (e) {}
+  });
+  // If previously closed, hide
+  try {
+    if (localStorage.getItem('pulse_announcement_closed') === '1') {
+      const bar = document.getElementById('HeaderAnnouncement'); if (bar) bar.style.display = 'none';
     }
+  } catch (e) {}
 
-    nav.classList.remove('is-open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('nav-open');
-
-    const menuLabel = document.querySelector('[data-mobile-menu-label]');
-    if (menuLabel) {
-      menuLabel.textContent = 'Open menu';
-    }
+  // Cart toggle stub
+  const cartToggle = document.querySelector('[data-cart-toggle]');
+  const cartDrawer = document.getElementById('CartDrawer');
+  function openCart() {
+    if (!cartDrawer) return;
+    cartDrawer.removeAttribute('aria-hidden');
+    cartToggle && cartToggle.setAttribute('aria-expanded', 'true');
+    document.documentElement.style.overflow = 'hidden';
+    const btn = cartDrawer.querySelector('[data-cart-close]'); if (btn) btn.focus();
   }
-
-  function openMenu() {
-    if (!nav || !menuToggle) {
-      return;
-    }
-
-    nav.classList.add('is-open');
-    menuToggle.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('nav-open');
-
-    const menuLabel = document.querySelector('[data-mobile-menu-label]');
-    if (menuLabel) {
-      menuLabel.textContent = 'Close menu';
-    }
+  function closeCart() {
+    if (!cartDrawer) return;
+    cartDrawer.setAttribute('aria-hidden', 'true');
+    cartToggle && cartToggle.setAttribute('aria-expanded', 'false');
+    document.documentElement.style.overflow = '';
+    cartToggle && cartToggle.focus();
   }
-
-  if (menuToggle && nav) {
-    menuToggle.addEventListener('click', function () {
-      const isOpen = nav.classList.contains('is-open');
-      if (isOpen) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
-    });
-
-    nav.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        if (window.innerWidth <= 900) {
-          closeMenu();
-        }
-      });
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener('click', function (event) {
-      if (window.innerWidth <= 900 && nav.classList.contains('is-open')) {
-        const clickedInsideNav = nav.contains(event.target);
-        const clickedToggle = menuToggle.contains(event.target);
-        if (!clickedInsideNav && !clickedToggle) {
-          closeMenu();
-        }
-      }
-    });
-
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 900) {
-        closeMenu();
-      }
-    });
-  }
-
-  if (cartCount) {
-    const countValue = parseInt(cartCount.textContent, 10);
-    if (!isNaN(countValue) && countValue > 0) {
-      cartCount.setAttribute('aria-label', countValue + ' items in cart');
-    }
-  }
-
-  document.querySelectorAll('.site-nav a').forEach(function (link) {
-    const href = link.getAttribute('href');
-    if (!href) {
-      return;
-    }
-
-    if (href === '/' && window.location.pathname === '/') {
-      link.classList.add('is-active');
-      return;
-    }
-
-    if (href !== '/' && window.location.pathname.indexOf(href) === 0) {
-      link.classList.add('is-active');
-    }
+  if (cartToggle) cartToggle.addEventListener('click', function () {
+    const expanded = this.getAttribute('aria-expanded') === 'true'; if (!expanded) openCart(); else closeCart();
   });
 
-  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-    link.addEventListener('click', function () {
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
+  // Predictive search hook - placeholder: external script should attach to data-predictive-input/data-predictive-results
+  // You can initialize a predictive search module here that listens for input events on inputs with [data-predictive-input]
 });
