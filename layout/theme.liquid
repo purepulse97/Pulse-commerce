@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="{{ request.locale.iso_code }}" dir="ltr">
   <head>
-    <meta charset="utf-8">
+    <meta charset="utf-8">">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
     <meta name="format-detection" content="telephone=no">
@@ -10,6 +10,8 @@
 
     {% if page_description %}
       <meta name="description" content="{{ page_description | escape }}">
+    {% elsif shop.meta_description %}
+      <meta name="description" content="{{ shop.meta_description | escape }}">
     {% endif %}
 
     <link rel="canonical" href="{{ canonical_url }}">
@@ -67,14 +69,16 @@
 
     {% section 'footer' %}
 
-    <script defer src="{{ 'theme.js' | asset_url }}"></script>
-    <script defer src="{{ 'accordion-custom.js' | asset_url }}"></script>
-    <script defer src="{{ 'anchored-popover.js' | asset_url }}"></script>
-    <script defer src="{{ 'cart.js' | asset_url }}"></script>
-    <script defer src="{{ 'cart-drawer.js' | asset_url }}"></script>
-    <script defer src="{{ 'predictive-search.js' | asset_url }}"></script>
-    <script defer src="{{ 'product-form.js' | asset_url }}"></script>
-    <script defer src="{{ 'quick-add.js' | asset_url }}"></script>
-    <script defer src="{{ 'slideshow.js' | asset_url }}"></script>
+    {{ 'theme.js' | asset_url | script_tag }}
+    {{ 'accordion-custom.js' | asset_url | script_tag }}
+    {{ 'anchored-popover.js' | asset_url | script_tag }}
+    {{ 'cart.js' | asset_url | script_tag }}
+    {{ 'cart-drawer.js' | asset_url | script_tag }}
+    {{ 'predictive-search.js' | asset_url | script_tag }}
+    {{ 'product-form.js' | asset_url | script_tag }}
+    {{ 'quick-add.js' | asset_url | script_tag }}
+    {{ 'slideshow.js' | asset_url | script_tag }}
+
+    {{ content_for_footer }}
   </body>
 </html>
