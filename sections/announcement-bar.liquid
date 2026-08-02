@@ -1,27 +1,36 @@
-{% if section.settings.show_announcement_bar and section.settings.announcement_text != blank %}
-  <section class="announcement-bar" role="status">
-    <div class="container">
-      <p>{{ section.settings.announcement_text }}</p>
-    </div>
-  </section>
-{% endif %}
+{% comment %}
+Announcement bar section for Pulse Commerce
+This provides a separate, editable announcement bar section merchants can place or include in header/footer.
+{% endcomment %}
+
+<section id="AnnouncementBarSection" class="announcement-section" role="region" aria-label="Announcement bar">
+  <div class="page-width announcement-inner">
+    <p class="announcement-text">{{ section.settings.announcement_text }}</p>
+    {% if section.settings.announcement_link != blank %}
+      <a class="announcement-link" href="{{ section.settings.announcement_link }}">{{ section.settings.announcement_link_text }}</a>
+    {% endif %}
+    {% if section.settings.show_close %}
+      <button type="button" class="announcement-close" aria-label="Close announcement" data-announcement-close>×</button>
+    {% endif %}
+  </div>
+</section>
 
 {% schema %}
 {
   "name": "Announcement bar",
   "settings": [
-    {
-      "type": "checkbox",
-      "id": "show_announcement_bar",
-      "label": "Show announcement bar",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "announcement_text",
-      "label": "Announcement text",
-      "default": "Free shipping on orders over $75"
-    }
-  ]
+    { "id": "announcement_text", "type": "text", "label": "Announcement text", "default": "Free shipping on orders over $50" },
+    { "id": "announcement_link", "type": "url", "label": "Link (optional)" },
+    { "id": "announcement_link_text", "type": "text", "label": "Link text", "default": "Learn more" },
+    { "id": "show_close", "type": "checkbox", "label": "Show close button", "default": true }
+  ],
+  "blocks": [],
+  "presets": [{ "name": "Announcement bar", "category": "Header" }]
 }
 {% endschema %}
+
+{% stylesheet %}
+.announcement-section { background: var(--color-primary, #2563eb); color: #fff; }
+.announcement-inner { padding: 8px 0; display:flex; align-items:center; justify-content:center; gap:12px; }
+.announcement-text { margin:0; }
+{% endstylesheet %}
